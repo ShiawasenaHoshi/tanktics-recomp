@@ -40,4 +40,3 @@ Android/ARM — little-endian, как x86: структуры из `tankdata.bin
 
 - Ghidra 12.2: `~/Tools/ghidra_12.2_PUBLIC` (декомпилятор собран вручную под mac_arm_64).
 - JDK: `/opt/homebrew/opt/openjdk` (27).
-- REA: глобально (`rea`), MCP `rea` зарегистрирован в Claude Code.

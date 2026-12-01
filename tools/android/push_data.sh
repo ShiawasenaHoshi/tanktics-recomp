@@ -11,7 +11,7 @@ AUDIO_SRC="$ROOT/original/cd/audio"
 TMP=/data/local/tmp/tanktics_data_push
 
 if [[ ! -d "$GAME_SRC" ]]; then
-  echo "Missing game data: $GAME_SRC (run scripts/prepare_game.sh?)" >&2
+  echo "Missing game data: $GAME_SRC (run tools/prepare_game.sh?)" >&2
   exit 1
 fi
 if [[ ! -f "$CD_SRC" ]]; then

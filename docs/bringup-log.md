@@ -12,7 +12,7 @@
 | 11 | Зависание в message loop / нет таймеров | Таймеры Win32 не срабатывали от `GetTickCount` | `timer_add` от host ticks, `MsgWaitForMultipleObjects` | ctest `msgq` |
 | 11 | `E_NOINTERFACE` на `IDirectInputDevice2A` | Только vtable `IDirectInputDeviceA` | `Dev_QI` → `IDirectInputDevice2A`, Poll/FF stubs | `tests/c/test_dinput.c` |
 | 11 | Boot без верхней границы времени | Интерактивный прогон зависал в CI | `tests/boot/run_bounded.sh` | используется во всех boot-тестах |
-| 12 | Отсутствие `Tank.ini`, `HSTABLE` | Игра не из дистрибутива в git | `scripts/prepare_game.sh` | paths test |
+| 12 | Отсутствие `Tank.ini`, `HSTABLE` | Игра не из дистрибутива в git | `tools/prepare_game.sh` | paths test |
 | 13 | Неверная палитра главного меню | 8-битный primary без корректной DDS/palette path | DirectDraw present + palette в flip path | smoke `frame200.bmp`, palette fix commits |
 | 14 | Клик по меню не реагирует; наведение частично работало | `USER32!GetKeyState` всегда 0; `Mousec.cpp` путь `FUN_00459420` читает VK_LBUTTON/RBUTTON из GetKeyState | Реальный GetKeyState от `plat_mouse` / `plat_keys` | ctest `user32`, расширен `test_dinput` (DIMOUSESTATE кнопки) |
 | 14 | Подменю после клика не открывается | После GetKeyState подсветка кнопки есть, но `FUN_0042d490` не переводит `DAT_0066ae94` — вероятно нужно совпадение «крана» с панелью или WM→`DAT_00668530` при `DAT_0066ae31!=0` | Частично: скрипт с пошаговым `move`; подменю визуально не достигнуто в headless smoke | `tests/boot/test_menu.sh` (кадры различаются, quit достигнут) |

@@ -71,6 +71,8 @@ mkdir -p ../../../os/mac_arm_64 && cp ghidra_opt ../../../os/mac_arm_64/decompil
 
 **3. Game files.** Follow "Getting the game files from your disc" above. You should end up with `original/game/tankEngl.exe`.
 
+**Quick path:** once steps 1–2 are done and your disc image is in `disc/`, `tools/build_all.sh` checks everything and runs steps 3–4 for you.
+
 **4. Generate, build, run.** From the repository root:
 
 ```bash
@@ -128,6 +130,8 @@ The boot tests need your game files.
 
 This is an unofficial fan project. It is not affiliated with, endorsed by, or connected to DMA Design, Rockstar North, Interplay, Take-Two Interactive, or any other rights holder. "Tanktics" is a trademark of its respective owner.
 
-The repository contains only original code and documentation. It holds no part of the game: no executable, data, art, audio, or code translated from the game. Everything derived from the game is generated locally from a copy you own. Please buy or use your own original copy.
+The repository contains original code and documentation. It does not contain the game's executable, data files, audio, or any code translated from the game. The only game imagery is a few screenshots in `docs/media/`, taken from the author's own copy to illustrate the port. Everything derived from the game is generated locally from a copy you own. Please use your own original copy.
+
+The app icon is original artwork made for this project.
 
 The code is released under the [MIT License](LICENSE).
