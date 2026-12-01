@@ -39,13 +39,6 @@ your disc ──► tankEngl.exe ──► Ghidra (headless) ──► P-code �
 
 See [docs/superpowers/specs/2026-11-29-recompiler-design.md](docs/superpowers/specs/2026-11-29-recompiler-design.md) for the design, and [docs/bringup-log.md](docs/bringup-log.md) for the bugs found along the way.
 
-## Getting the game files from your disc
-
-1. Put your disc image (`.mdf`/`.mds`) in `disc/`. The folder is git-ignored.
-2. Run `tools/prepare_game.sh disc/TANKTICS.mdf` (it needs `unshield` from step 1 of the build below). This unpacks the disc to `original/cd/`, the installed game to `original/game/`, and the CD audio tracks to `original/cd/audio/` when the `.mds` is present.
-
-For `.iso` or `.bin/.cue`, copy the disc contents to `original/cd/` and run the `unshield` part of the script.
-
 ## Build and run (macOS)
 
 The slowest step is the one-time Ghidra export (a few minutes).
@@ -69,9 +62,16 @@ make -j8 ghidra_opt sleigh_opt ARCH_TYPE="-arch arm64" CXX="g++ -std=c++11 -I/op
 mkdir -p ../../../os/mac_arm_64 && cp ghidra_opt ../../../os/mac_arm_64/decompile && cp sleigh_opt ../../../os/mac_arm_64/sleigh
 ```
 
-**3. Game files.** Follow "Getting the game files from your disc" above. You should end up with `original/game/tankEngl.exe`.
+**3. Game files.** Put your disc image in `disc/` (create it; it is git-ignored, and a symlink to the image works too), then unpack it:
 
-**Quick path:** once steps 1–2 are done and your disc image is in `disc/`, `tools/build_all.sh` checks everything and runs steps 3–4 for you.
+```bash
+mkdir -p disc && cp /path/to/TANKTICS.mdf /path/to/TANKTICS.mds disc/
+tools/prepare_game.sh disc/TANKTICS.mdf
+```
+
+This writes the disc contents to `original/cd/`, the installed game to `original/game/` (you should get `original/game/tankEngl.exe`), and the CD music to `original/cd/audio/` if the `.mds` is next to the `.mdf`. The script uses `unshield` (step 1) and `bsdtar` (part of macOS). For an `.iso` or `.bin/.cue`, copy the disc contents to `original/cd/` and run the `unshield` part of the script by hand.
+
+**Quick path:** after steps 1–2, with the image in `disc/`, `tools/build_all.sh` does steps 3–4 for you. It checks the prerequisites first, and skips one-time steps that are already done.
 
 **4. Generate, build, run.** From the repository root:
 
@@ -84,6 +84,8 @@ build/cmake/tanktics --game original/game --cd original/cd --wide=856
 ```
 
 <p align="center"><img src="docs/media/macos-wide.png" width="80%" alt="macOS with --wide=1120: the battle view fills a 21:9 window"></p>
+
+Stop the game with Ctrl+C or by closing the window; `timeout 60 build/cmake/tanktics … --headless` also works for unattended runs. A healthy headless run prints lines such as `[guest] Unable to get IDirectDraw4 interface` and `[COM] FilterGraph -> E_FAIL (movies skipped)`: these are expected (the game probes DirectDraw versions; intro movies are not supported yet).
 
 Useful flags:
 

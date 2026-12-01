@@ -322,6 +322,9 @@ void plat_audio_close(void)
 
 int plat_init(int headless) {
     if (headless) SDL_setenv("SDL_VIDEODRIVER", "dummy", 1);
+    /* SDL turns SIGINT/SIGTERM into a quit event, which the game does not act on:
+       Ctrl+C and `timeout` would not stop it. Keep the default (terminate). */
+    SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS, "1");
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER)) { fprintf(stderr, "SDL_Init: %s\n", SDL_GetError()); return -1; }
     win = SDL_CreateWindow("Tanktics", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 960,
                            SDL_WINDOW_RESIZABLE | (headless ? SDL_WINDOW_HIDDEN : 0));
