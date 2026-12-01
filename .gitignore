@@ -1,0 +1,18 @@
+# Original copyrighted game data — never commit
+disc/
+original/
+*.mdf
+*.mds
+*.iso
+# Ghidra projects / build outputs
+ghidra-proj/
+build/
+.gradle/
+local.properties
+
+# Decompiler output of the original binary — derivative, keep local
+re/
+.superpowers/
+.venv/
+__pycache__/
+*.pyc

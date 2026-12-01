@@ -1,0 +1,7 @@
+# 3D span row pointer table (was DAT_00509c58 in the exe; host heap in hires_buf_install)
+0x509c58
+# Dirty-tile list (was 1200 dword entries at 0x62ca08 in the exe; host heap in hires_buf_install).
+# 0x62dcc8 (16-bit entry counter right after the list) is relocated too: 0x40df50 uses that same
+# constant as its end-of-list loop bound, so it must follow the end of the relocated list.
+0x62ca08
+0x62dcc8

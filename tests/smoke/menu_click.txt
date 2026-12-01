@@ -1,0 +1,16 @@
+200 dump build/smoke/frame200.bmp
+260 move 300 220
+265 move 270 200
+270 move 240 190
+275 move 210 182
+280 move 180 178
+285 move 150 180
+295 dump build/smoke/hover.bmp
+300 down
+305 down
+310 down
+315 up
+365 dump build/smoke/after_click.bmp
+465 dump build/smoke/late_150.bmp
+615 dump build/smoke/sub_late.bmp
+650 quit

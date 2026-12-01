@@ -1,0 +1,9 @@
+# shellcheck shell=bash
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+export NDK="${NDK:-$ANDROID_HOME/ndk/28.2.13676358}"
+export BT="${BT:-$ANDROID_HOME/build-tools/36.0.0}"
+export SDK_PLATFORM="${SDK_PLATFORM:-$ANDROID_HOME/platforms/android-36}"
+export JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}"
+export PATH="$BT:$JAVA_HOME/bin:$PATH"
+export ADB="$ANDROID_HOME/platform-tools/adb"
+export EMU="$ANDROID_HOME/emulator/emulator"

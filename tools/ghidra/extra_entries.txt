@@ -1,0 +1,4 @@
+# Addresses discovered at runtime (re/missing_entries.txt) that Ghidra static
+# analysis misses. One guest VA per line (hex). Merged with missing_entries.txt
+# by tools/export.sh before ExportPcode runs.
+0x00422060

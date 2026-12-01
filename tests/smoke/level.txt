@@ -1,0 +1,27 @@
+260 move 300 220
+265 move 270 200
+270 move 240 190
+275 move 210 182
+280 move 180 178
+285 move 150 180
+300 down
+305 down
+310 down
+315 up
+470 move 320 190
+475 move 318 192
+480 down
+485 move 280 188
+490 move 220 185
+495 move 160 182
+500 move 110 180
+505 move 92 180
+515 up
+700 move 96 182
+710 down
+716 up
+800 dump build/smoke/level_1.bmp
+1100 dump build/smoke/level_2.bmp
+1600 dump build/smoke/level_3.bmp
+2200 dump build/smoke/level_4.bmp
+2210 quit

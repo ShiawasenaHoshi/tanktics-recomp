@@ -1,0 +1,62 @@
+260 move 300 220
+265 move 270 200
+270 move 240 190
+275 move 210 182
+280 move 180 178
+285 move 150 180
+300 down
+305 down
+310 down
+315 up
+470 move 320 190
+475 move 318 192
+480 down
+485 move 280 188
+490 move 220 185
+495 move 160 182
+500 move 110 180
+505 move 92 180
+515 up
+700 move 96 182
+710 down
+716 up
+800 dump build/smoke/tut_0800.bmp
+950 dump build/smoke/tut_0950.bmp
+1100 dump build/smoke/tut_1100.bmp
+1250 dump build/smoke/tut_1250.bmp
+1400 dump build/smoke/tut_1400.bmp
+1550 dump build/smoke/tut_1550.bmp
+1560 move 420 260
+1565 move 450 280
+1570 move 468 295
+1580 rdown
+1582 rup
+1590 dump build/smoke/tut_tracks_grab.bmp
+1595 move 440 300
+1600 move 400 305
+1605 move 365 308
+1610 move 340 310
+1615 rdown
+1617 rup
+1625 dump build/smoke/tut_tracks_drop.bmp
+1650 dump build/smoke/tut_1650.bmp
+1700 dump build/smoke/tut_1700.bmp
+1850 dump build/smoke/tut_1850.bmp
+2000 dump build/smoke/tut_2000.bmp
+2150 dump build/smoke/tut_2150.bmp
+2200 dump build/smoke/tut_2200.bmp
+2205 move 340 270
+2210 move 360 278
+2215 move 372 285
+2220 rdown
+2222 rup
+2230 dump build/smoke/tut_radar_grab.bmp
+2235 move 350 290
+2240 move 330 295
+2245 move 318 298
+2250 rdown
+2252 rup
+2260 dump build/smoke/tut_radar_drop.bmp
+2270 dump build/smoke/tut_2270.bmp
+2300 dump build/smoke/tut_2300.bmp
+2310 quit
