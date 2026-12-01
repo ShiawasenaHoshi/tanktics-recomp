@@ -5,6 +5,7 @@
     <application
         android:hasCode="false"
         android:label="Tanktics"
+        android:icon="@mipmap/ic_launcher"
         android:extractNativeLibs="false"
         android:debuggable="true">
         <activity

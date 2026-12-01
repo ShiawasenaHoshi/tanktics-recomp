@@ -1,6 +1,9 @@
 # Original copyrighted game data — never commit
 disc/
 original/
+# also when they are symlinks to a data folder elsewhere
+/disc
+/original
 *.mdf
 *.mds
 *.iso
@@ -12,6 +15,7 @@ local.properties
 
 # Decompiler output of the original binary — derivative, keep local
 re/
+/re
 .superpowers/
 .venv/
 __pycache__/

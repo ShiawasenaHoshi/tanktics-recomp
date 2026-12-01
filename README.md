@@ -1,3 +1,5 @@
+<img src="docs/media/icon.png" width="96" align="right" alt="Tanktics Recomp icon">
+
 # Tanktics Recomp
 
 A native port of **Tanktics** (DMA Design / Interplay, 1999) to macOS and Android, built by **static recompilation**. The game's x86 machine code is translated to C. Windows, DirectDraw, DirectInput and the Miles Sound System are replaced by a small host layer.
@@ -40,17 +42,25 @@ See [docs/superpowers/specs/2026-11-29-recompiler-design.md](docs/superpowers/sp
 ## Getting the game files from your disc
 
 1. Put your disc image (`.mdf`/`.mds`) in `disc/`. The folder is git-ignored.
-2. Run `tools/prepare_game.sh disc/TANKTICS.mdf`. This unpacks the disc to `original/cd/`, the installed game to `original/game/`, and the CD audio tracks to `original/cd/audio/` when the `.mds` is present.
+2. Run `tools/prepare_game.sh disc/TANKTICS.mdf` (it needs `unshield` from step 1 of the build below). This unpacks the disc to `original/cd/`, the installed game to `original/game/`, and the CD audio tracks to `original/cd/audio/` when the `.mds` is present.
 
 For `.iso` or `.bin/.cue`, copy the disc contents to `original/cd/` and run the `unshield` part of the script.
 
 ## Build and run (macOS)
 
+The slowest step is the one-time Ghidra export (a few minutes).
+
+**1. Tools.** Install the Xcode Command Line Tools (`xcode-select --install`), Python 3.9 or newer, and [Homebrew](https://brew.sh). Then:
+
 ```bash
 brew install cmake unshield sdl2-compat binutils node openjdk
 ```
 
-You also need **Ghidra 12.2**. On Apple Silicon the release has no native decompiler, so build it once:
+**2. Ghidra 12.2.**
+- Download `ghidra_12.2_PUBLIC` from the [official releases](https://github.com/NationalSecurityAgency/ghidra/releases) and unpack it to `~/Tools/ghidra_12.2_PUBLIC`.
+- If you unpack it elsewhere, set `GHIDRA_INSTALL_DIR`.
+- `tools/export.sh` uses Homebrew's OpenJDK; set `JAVA_HOME` to use another JDK.
+- On Apple Silicon the release ships no native decompiler, so build it once:
 
 ```bash
 cd ~/Tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/src/decompile/cpp
@@ -59,7 +69,9 @@ make -j8 ghidra_opt sleigh_opt ARCH_TYPE="-arch arm64" CXX="g++ -std=c++11 -I/op
 mkdir -p ../../../os/mac_arm_64 && cp ghidra_opt ../../../os/mac_arm_64/decompile && cp sleigh_opt ../../../os/mac_arm_64/sleigh
 ```
 
-Then:
+**3. Game files.** Follow "Getting the game files from your disc" above. You should end up with `original/game/tankEngl.exe`.
+
+**4. Generate, build, run.** From the repository root:
 
 ```bash
 tools/export.sh                      # Ghidra headless → re/pcode (a few minutes)

@@ -30,8 +30,9 @@ cmake --build "$OUT" -j8 --target tanktics
 SO="$OUT/libtanktics.so"
 test -f "$SO"
 
+"$BT/aapt2" compile --dir "$ROOT/android/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$SDK_PLATFORM/android.jar" \
-  --manifest "$ROOT/android/AndroidManifest.xml"
+  --manifest "$ROOT/android/AndroidManifest.xml" -R "$OUT/res.zip"
 
 if [[ "$WITH_DATA" -eq 1 ]]; then
   STAGING="$OUT/staging-full"
