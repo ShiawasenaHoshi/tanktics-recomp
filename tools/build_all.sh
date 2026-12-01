@@ -70,7 +70,7 @@ if [[ ! -d re/pcode ]]; then
     if [[ "$(uname -m)" == "arm64" && ! -x "$GHIDRA/Ghidra/Features/Decompiler/os/mac_arm_64/decompile" ]]; then
         fail "Ghidra's native decompiler is not built for Apple Silicon. See README step 2."
     fi
-    step "Ghidra export -> re/pcode (one time, a few minutes)"
+    step "Ghidra export -> re/pcode (one time, about a minute)"
     JAVA_HOME="$JDK" tools/export.sh
 fi
 
