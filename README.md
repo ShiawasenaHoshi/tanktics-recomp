@@ -41,7 +41,7 @@ See [docs/superpowers/specs/2026-11-29-recompiler-design.md](docs/superpowers/sp
 
 ## Build and run (macOS)
 
-The slowest step is the one-time Ghidra export (a few minutes).
+The one-time Ghidra export is the slowest step (under a minute on an M-series Mac).
 
 **1. Tools.** Install the Xcode Command Line Tools (`xcode-select --install`), Python 3.9 or newer, and [Homebrew](https://brew.sh). Then:
 
@@ -71,13 +71,13 @@ tools/prepare_game.sh disc/TANKTICS.mdf
 
 This writes the disc contents to `original/cd/`, the installed game to `original/game/` (you should get `original/game/tankEngl.exe`), and the CD music to `original/cd/audio/` if the `.mds` is next to the `.mdf`. The script uses `unshield` (step 1) and `bsdtar` (part of macOS). For an `.iso` or `.bin/.cue`, copy the disc contents to `original/cd/` and run the `unshield` part of the script by hand.
 
-**Quick path:** after steps 1–2, with the image in `disc/`, `tools/build_all.sh` does steps 3–4 for you. It checks the prerequisites first, and skips one-time steps that are already done.
+**Quick path:** after steps 1–2, with the image in `disc/`, `tools/build_all.sh` does steps 3–4 for you (`--android` builds the phone APK instead, see Android below). It checks the prerequisites first, and skips one-time steps that are already done.
 
 **4. Generate, build, run.** From the repository root:
 
 ```bash
 tools/export.sh                      # Ghidra headless → re/pcode (a few minutes)
-python3 -m tools.recomp gen re/pcode build/gen --overrides src/hires/overrides.txt --relocs src/hires/relocs.txt
+python3 -m tools.recomp gen re/pcode build/gen --overrides src/hires/overrides.txt --relocs src/hires/relocs.txt   # prints "2 errors": expected
 tools/hires/gen_shapes.sh            # terrain tile shapes -> build/gen (runs the original routine)
 cmake -S . -B build/cmake && cmake --build build/cmake -j8
 build/cmake/tanktics --game original/game --cd original/cd --wide=856
@@ -98,16 +98,38 @@ Useful flags:
 
 ## Android
 
-You need the Android SDK (build-tools 36, platform android-36), NDK r28, and the JBR from Android Studio for `apksigner`. The app is a C `NativeActivity` with no Gradle and no Java. Paths are set in `tools/android/env.sh`.
+Steps 1–3 of the macOS build are needed here too: the tools, Ghidra and the game files. The C code is generated on the Mac, then cross-compiled for the phone.
 
-Generate the C code first (the same `tools.recomp gen` and `tools/hires/gen_shapes.sh` steps as for macOS), then:
+**Android tools.** Install [Android Studio](https://developer.android.com/studio). In its SDK Manager, add:
+- SDK Platform **android-36**;
+- Build-Tools **36.0.0**;
+- NDK **r28**.
+
+`tools/android/env.sh` expects them at these paths:
+- `~/Library/Android/sdk/ndk/28.2.13676358`;
+- `build-tools/36.0.0`, `platforms/android-36`;
+- Android Studio's bundled JDK.
+
+If yours differ, set `NDK`, `BT`, `SDK_PLATFORM` or `JAVA_HOME`; any JDK 17+ works for signing. No Gradle and no Java code: the app is a C `NativeActivity`.
+
+**Build:**
 
 ```bash
-tools/android/build_apk.sh               # build/android/tanktics.apk; push data with tools/android/push_data.sh
-tools/android/build_apk.sh --with-data   # build/android/tanktics-full.apk with your game files inside
+tools/build_all.sh --android             # everything: disc → Ghidra → C → build/android/tanktics-full.apk
 ```
 
-The `--with-data` APK contains your copy of the game. It is for your own devices only: **do not share it**.
+or, if the C code is already generated (macOS step 4, first three commands):
+
+```bash
+tools/android/build_apk.sh --with-data   # build/android/tanktics-full.apk (~580 MB, your game files inside)
+tools/android/build_apk.sh               # build/android/tanktics.apk without data; push it with tools/android/push_data.sh
+```
+
+Install with `adb install -r build/android/tanktics-full.apk` or copy the file to the phone.
+
+Notes on the APK:
+- **Signing.** The APK is signed with the standard Android debug key, `~/.android/debug.keystore`; the script creates it if it is missing. The build also writes a `.idsig` file next to the APK, which you can ignore. `apksigner` may print JDK "restricted method" warnings; they are harmless.
+- **Do not share** the `--with-data` APK: it contains your copy of the game.
 
 **Touch controls in battle:**
 - **Right side:** floating joystick. The crane speeds up gradually.
