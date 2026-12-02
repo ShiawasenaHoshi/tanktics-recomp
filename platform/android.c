@@ -17,6 +17,7 @@
 #include "mem.h"
 #include "android_native_app_glue.h"
 #include "android_assets.h"
+#include "android_immersive.h"
 #include <aaudio/AAudio.h>
 #include "mixer.h"
 
@@ -445,6 +446,7 @@ void android_main(struct android_app *app) {
     g_app = app;
     app->onAppCmd = on_app_cmd;
     app->onInputEvent = on_input_event;
+    android_immersive_install(app->activity);
 
     setvbuf(stdout, NULL, _IOLBF, 0);
     setvbuf(stderr, NULL, _IONBF, 0);

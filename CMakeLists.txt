@@ -43,6 +43,7 @@ if(TANKTICS_PLATFORM STREQUAL "android")
     platform/android.c
     platform/android_assets.c
     platform/android_fb.c
+    platform/android_immersive.c
     platform/input.c
     platform/touch.c
     platform/stick.c
