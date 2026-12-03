@@ -15,8 +15,8 @@ The repository contains **no game code and no game data**. You need your own cop
 
 | | macOS (Apple Silicon) | Android (arm64) |
 |---|---|---|
-| Menus and training levels | ✅ | ✅ |
-| Campaign levels | not tested yet | not tested yet |
+| Menus and the first training level | ✅ | ✅ |
+| Other training levels and the campaign | not tested yet | not tested yet |
 | Sound effects and CD music | ✅ | ✅ |
 | Widescreen at 1× scale (more of the battlefield, no stretching) | ✅ `--wide=W` | ✅ automatic |
 | Controls | mouse and keyboard | touch joystick and buttons |
