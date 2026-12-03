@@ -18,12 +18,13 @@ The repository contains **no game code and no game data**. You need your own cop
 | Menus | ✅ | ✅ |
 | Training, level 1 | ✅ | ✅ |
 | Other training levels | not tested | not tested |
-| Campaign | not tested | not tested |
+| Campaign, level 1 | ✅ | ✅ |
+| Other campaign levels | not tested | not tested |
 | Sound effects and CD music | ✅ | ✅ |
 | Widescreen at 1× scale (more of the battlefield, no stretching) | ✅ `--wide=W` | ✅ automatic |
 | Controls | mouse and keyboard | touch joystick and buttons |
 
-Only the first training level has been played through; the campaign has not been tested at all. Tested on the US version 1.5: `tankEngl.exe`, SHA-256 `91420e7722daebd0adeb8d70aead274be577efc666f5c9a6d364848745679f87`. A Wii port is planned. Known gaps and ideas are in [docs/backlog.md](docs/backlog.md).
+Only the first level of the training and the first level of the campaign have been played through; the other levels are not tested. Tested on the US version 1.5: `tankEngl.exe`, SHA-256 `91420e7722daebd0adeb8d70aead274be577efc666f5c9a6d364848745679f87`. A Wii port is planned. Known gaps and ideas are in [docs/backlog.md](docs/backlog.md).
 
 ## How it works
 
